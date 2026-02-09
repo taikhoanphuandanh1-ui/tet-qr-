@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Chúc Mừng Năm Mới</title>
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#b30000;
+  color:#ffd700;
+  font-family:sans-serif;
+  text-align:center;
+  overflow:hidden;
+}
+h1{font-size:3em; animation: zoom 1.5s;}
+@keyframes zoom{
+  from{transform:scale(0); opacity:0}
+  to{transform:scale(1); opacity:1}
+}
+.confetti{
+  position:absolute;
+  width:10px;
+  height:10px;
+  background:yellow;
+  animation: fall 3s linear infinite;
+}
+@keyframes fall{
+  from{top:-10px}
+  to{top:100vh}
+}
+</style>
+</head>
+<body>
+
+<h1 id="msg"></h1>
+
+<script>
+const messages = [
+  "🎆 Chúc Mừng Năm Mới 2026 🎆",
+  "🧧 An Khang Thịnh Vượng 🧧",
+  "🌸 Vạn Sự Như Ý 🌸",
+  "🐉 Phát Tài Phát Lộc 🐉"
+];
+
+document.getElementById("msg").innerText =
+  messages[Math.floor(Math.random()*messages.length)];
+
+// confetti random
+for(let i=0;i<50;i++){
+  let c=document.createElement("div");
+  c.className="confetti";
+  c.style.left=Math.random()*100+"vw";
+  c.style.animationDuration=2+Math.random()*3+"s";
+  document.body.appendChild(c);
+}
+</script>
+
+</body>
+</html>
